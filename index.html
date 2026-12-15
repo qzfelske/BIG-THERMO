@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIG THERMO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>BIG THERMO</h1>
+
+    <section class="card">
+      <select id="fluid" class="wide" aria-label="Substance"></select>
+
+      <div class="grid">
+        <select id="type1" aria-label="Value type 1"></select>
+        <select id="type2" aria-label="Value type 2"></select>
+
+        <div class="pair">
+          <input id="val1" type="number" step="any" aria-label="Value 1">
+          <select id="unit1" aria-label="Unit 1"></select>
+        </div>
+        <div class="pair">
+          <input id="val2" type="number" step="any" aria-label="Value 2">
+          <select id="unit2" aria-label="Unit 2"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="results" aria-live="polite"></section>
+
+    <footer>
+      Interpolated from CoolProp data on a grid, so values are approximate.
+      Specific enthalpy, entropy, volume and internal energy must be paired
+      with temperature, pressure or quality. Outside the two-phase dome,
+      quality shows as 0 (liquid side) or 1 (vapor side). Within about one grid
+      cell of the saturation line, states are treated as saturated liquid or
+      vapor.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
